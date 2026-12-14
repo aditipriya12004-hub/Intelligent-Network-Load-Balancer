@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Network Load Balancer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">LB</div>
+        <div>
+            <h1>Intelligent Network Load Balancer</h1>
+            <p>NETWORK OPERATIONS CENTER</p>
+        </div>
+    </div>
+    <div class="connection-status">
+        <span class="status-dot"></span>
+        <span id="connection-label">Connecting...</span>
+    </div>
+</header>
+
+<main class="container">
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">LIVE SYSTEM MONITORING</p>
+            <h2>Load Balancer Control Center</h2>
+            <p class="muted">Monitor backend health, control routing strategies and generate real network traffic.</p>
+        </div>
+        <div class="live-indicator"><span></span> LIVE MONITORING</div>
+    </section>
+
+    <section class="metrics-grid">
+        <article class="metric-card">
+            <p>ACTIVE ALGORITHM</p>
+            <h3 id="algorithm">Loading...</h3>
+            <span class="metric-foot">Current routing strategy</span>
+        </article>
+        <article class="metric-card">
+            <p>TOTAL REQUESTS</p>
+            <h3 id="total-requests">0</h3>
+            <span class="metric-foot">Forwarded by proxy</span>
+        </article>
+        <article class="metric-card">
+            <p>ACTIVE CONNECTIONS</p>
+            <h3 id="active-connections">0</h3>
+            <span class="metric-foot">Currently in progress</span>
+        </article>
+        <article class="metric-card">
+            <p>PROXY UPTIME</p>
+            <h3 id="uptime">0s</h3>
+            <span class="metric-foot">Since system startup</span>
+        </article>
+    </section>
+
+    <section class="panel control-panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">ROUTING CONFIGURATION</p>
+                <h2>Algorithm Control</h2>
+            </div>
+            <span class="tag">LIVE CONFIGURATION</span>
+        </div>
+        <div class="control-row">
+            <div class="field">
+                <label for="algorithm-select">Load balancing strategy</label>
+                <select id="algorithm-select">
+                    <option value="round_robin">Round Robin</option>
+                    <option value="weighted_round_robin">Weighted Round Robin</option>
+                    <option value="least_connections">Least Connections</option>
+                </select>
+            </div>
+            <button id="apply-algorithm" class="primary-button">Apply Algorithm</button>
+            <span id="algorithm-message" class="inline-message" aria-live="polite"></span>
+        </div>
+        <p class="hint">Changes take effect on subsequent requests without restarting the proxy.</p>
+    </section>
+
+    <section class="panel simulator-panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">TRAFFIC GENERATION</p>
+                <h2>Request Simulator</h2>
+                <p class="muted">Send real TCP requests through your running load balancer.</p>
+            </div>
+            <span class="tag blue-tag">REAL TRAFFIC</span>
+        </div>
+
+        <div class="simulator-controls">
+            <div class="field">
+                <label for="request-count">Number of requests</label>
+                <select id="request-count">
+                    <option value="10">10 requests</option>
+                    <option value="50">50 requests</option>
+                    <option value="100">100 requests</option>
+                    <option value="custom">Custom</option>
+                </select>
+            </div>
+            <div class="field custom-field" id="custom-field" hidden>
+                <label for="custom-count">Custom count (1–100)</label>
+                <input id="custom-count" type="number" min="1" max="100" value="25">
+            </div>
+            <button id="run-simulation" class="primary-button">▶ Run Simulation</button>
+            <button id="send-single" class="secondary-button">Send One Request</button>
+        </div>
+
+        <div id="simulation-message" class="simulation-message" aria-live="polite">
+            Ready to generate traffic. Select a request count and run the simulation.
+        </div>
+
+        <div class="simulation-summary" id="simulation-summary">
+            <div><span>Requested</span><strong id="sim-requested">—</strong></div>
+            <div><span>Succeeded</span><strong id="sim-succeeded">—</strong></div>
+            <div><span>Failed</span><strong id="sim-failed">—</strong></div>
+        </div>
+
+        <div class="results-heading">
+            <h3>Request Routing Results</h3>
+            <span class="muted">Actual backend responses</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Request</th>
+                        <th>Backend Server</th>
+                        <th>Address</th>
+                        <th>Backend Request #</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="simulation-results">
+                    <tr><td colspan="5" class="empty-cell">No simulation requests yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">INFRASTRUCTURE</p>
+                <h2>Backend Server Health</h2>
+            </div>
+            <span class="tag">AUTO REFRESH · 2 SEC</span>
+        </div>
+        <div id="server-status" class="server-grid">
+            <p class="muted">Loading backend servers...</p>
+        </div>
+    </section>
+
+    <section class="two-column">
+        <article class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TRAFFIC DISTRIBUTION</p>
+                    <h2>Requests Per Backend</h2>
+                </div>
+            </div>
+            <div id="request-chart" class="chart-container">
+                <p class="muted">Waiting for request data...</p>
+            </div>
+        </article>
+        <article class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HEALTH MONITOR</p>
+                    <h2>Server Health Overview</h2>
+                </div>
+            </div>
+            <div id="health-overview" class="health-overview"></div>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">LIVE TRAFFIC MONITORING</p>
+                <h2>Live Request Activity</h2>
+                <p class="muted">Request totals sampled every two seconds.</p>
+            </div>
+            <span class="tag blue-tag">LIVE GRAPH</span>
+        </div>
+        <div id="activity-chart" class="activity-chart">
+            <p class="muted">Collecting live request data...</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">RECORDED TEST DATA</p>
+                <h2>Performance Benchmarks</h2>
+                <p class="muted">Previously recorded benchmark results, not live measurements.</p>
+            </div>
+            <span class="tag">BENCHMARK DATA</span>
+        </div>
+        <div id="performance-chart">
+            <p class="muted">Loading benchmark results...</p>
+        </div>
+    </section>
+
+    <section class="system-info">
+        <div><span>Proxy endpoint</span><strong id="proxy-address">Loading...</strong></div>
+        <div><span>Last dashboard update</span><strong id="last-updated">Waiting...</strong></div>
+    </section>
+</main>
+
+<footer>
+    <strong>INTELLIGENT NETWORK LOAD BALANCER</strong>
+    <span>ACN Project · Real-time monitoring and health-aware routing</span>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

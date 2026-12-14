@@ -1,0 +1,14 @@
+{
+    "algorithm": "round_robin",
+    "sequential_requests": 100,
+    "concurrent_requests": 100,
+    "max_workers": 10,
+    "sequential_elapsed_seconds": 0.0413,
+    "sequential_throughput_rps": 2423.07,
+    "sequential_average_latency_ms": 0.41,
+    "sequential_p95_latency_ms": 0.65,
+    "concurrent_elapsed_seconds": 0.0458,
+    "concurrent_throughput_rps": 2183.08,
+    "successful_concurrent_requests": 100,
+    "total_requests_recorded": 200
+}

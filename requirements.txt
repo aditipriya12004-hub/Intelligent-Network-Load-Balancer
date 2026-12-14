@@ -1,0 +1,4 @@
+Flask>=3.0.0
+matplotlib>=3.9.0
+requests>=2.32.0
+pytest>=9.0.0

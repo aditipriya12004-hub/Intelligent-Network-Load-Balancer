@@ -1,0 +1,71 @@
+{
+    "benchmark_configuration": {
+        "sequential_requests": 100,
+        "concurrent_requests": 100,
+        "max_workers": 10,
+        "backend_weights": [
+            3,
+            2,
+            1
+        ]
+    },
+    "algorithms": [
+        {
+            "algorithm": "round_robin",
+            "sequential_requests": 100,
+            "concurrent_requests": 100,
+            "max_workers": 10,
+            "sequential_elapsed_seconds": 0.0613,
+            "sequential_throughput_rps": 1630.01,
+            "sequential_average_latency_ms": 0.61,
+            "sequential_p95_latency_ms": 1.17,
+            "concurrent_elapsed_seconds": 0.0826,
+            "concurrent_throughput_rps": 1211.08,
+            "successful_concurrent_requests": 100,
+            "total_requests_recorded": 200,
+            "per_server_requests": {
+                "perf-server-1": 67,
+                "perf-server-2": 67,
+                "perf-server-3": 66
+            }
+        },
+        {
+            "algorithm": "weighted_round_robin",
+            "sequential_requests": 100,
+            "concurrent_requests": 100,
+            "max_workers": 10,
+            "sequential_elapsed_seconds": 0.0387,
+            "sequential_throughput_rps": 2582.9,
+            "sequential_average_latency_ms": 0.39,
+            "sequential_p95_latency_ms": 0.66,
+            "concurrent_elapsed_seconds": 0.0551,
+            "concurrent_throughput_rps": 1815.08,
+            "successful_concurrent_requests": 100,
+            "total_requests_recorded": 200,
+            "per_server_requests": {
+                "perf-server-1": 100,
+                "perf-server-2": 67,
+                "perf-server-3": 33
+            }
+        },
+        {
+            "algorithm": "least_connections",
+            "sequential_requests": 100,
+            "concurrent_requests": 100,
+            "max_workers": 10,
+            "sequential_elapsed_seconds": 0.046,
+            "sequential_throughput_rps": 2174.31,
+            "sequential_average_latency_ms": 0.46,
+            "sequential_p95_latency_ms": 0.7,
+            "concurrent_elapsed_seconds": 0.0571,
+            "concurrent_throughput_rps": 1749.91,
+            "successful_concurrent_requests": 100,
+            "total_requests_recorded": 200,
+            "per_server_requests": {
+                "perf-server-1": 71,
+                "perf-server-2": 66,
+                "perf-server-3": 63
+            }
+        }
+    ]
+}
